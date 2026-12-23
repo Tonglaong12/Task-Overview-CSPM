@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Task Overview — Sarunchana Hinoon | CSPM Thailand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #edf1f7;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f4f7fb;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --mute: #64748b;
+  --line: #cbd5e1;
+  --line-soft: #e2e8f0;
+
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-border: #a5b4fc;
+
+  /* Section theme colors */
+  --c-ops: #d97706; --c-ops-soft: #fffbeb; --c-ops-border: #fcd34d;
+  --c-dev: #0d9488; --c-dev-soft: #f0fdfa; --c-dev-border: #99f6e4;
+  --c-rep: #4f46e5; --c-rep-soft: #eef2ff; --c-rep-border: #c7d2fe;
+  --c-med: #7c3aed; --c-med-soft: #f5f3ff; --c-med-border: #c4b5fd;
+  --c-sky: #0284c7; --c-sky-soft: #f0f9ff;
+  --c-rose: #e11d48; --c-rose-soft: #fff1f2;
+
+  --ok-bg: #ecfdf5; --ok-ink: #047857; --ok-dot: #10b981;
+  --ond-bg: #fffbeb; --ond-ink: #b45309; --ond-dot: #f59e0b;
+  --prog-bg: #eef2ff; --prog-ink: #4338ca; --prog-dot: #6366f1;
+  --plan-bg: #f1f5f9; --plan-ink: #475569; --plan-dot: #94a3b8;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.09), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --radius: 14px;
+  --sidebar-w: 256px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #070a12;
+  --bg-elev: #0f1523;
+  --bg-subtle: #161f33;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --mute: #94a3b8;
+  --line: #23304a;
+  --line-soft: #1a2438;
+
+  --accent: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-border: rgba(129, 140, 248, 0.38);
+
+  --c-ops: #f59e0b; --c-ops-soft: rgba(245, 158, 11, 0.14); --c-ops-border: rgba(245, 158, 11, 0.36);
+  --c-dev: #2dd4bf; --c-dev-soft: rgba(20, 184, 166, 0.14); --c-dev-border: rgba(45, 212, 191, 0.36);
+  --c-rep: #818cf8; --c-rep-soft: rgba(99, 102, 241, 0.15); --c-rep-border: rgba(129, 140, 248, 0.36);
+  --c-med: #a78bfa; --c-med-soft: rgba(139, 92, 246, 0.16); --c-med-border: rgba(167, 139, 250, 0.38);
+  --c-sky: #38bdf8; --c-sky-soft: rgba(56, 189, 248, 0.15);
+  --c-rose: #fb7185; --c-rose-soft: rgba(251, 113, 133, 0.15);
+
+  --ok-bg: rgba(16, 185, 129, 0.16); --ok-ink: #34d399; --ok-dot: #10b981;
+  --ond-bg: rgba(245, 158, 11, 0.16); --ond-ink: #fbbf24; --ond-dot: #f59e0b;
+  --prog-bg: rgba(99, 102, 241, 0.18); --prog-ink: #a5b4fc; --prog-dot: #818cf8;
+  --plan-bg: rgba(148, 163, 184, 0.16); --plan-ink: #cbd5e1; --plan-dot: #94a3b8;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.65 "IBM Plex Sans Thai", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+/* Sidebar */
+aside {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-elev);
+  border-right: 1px solid var(--line);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 20;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: #fff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  letter-spacing: .5px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.profile-info { min-width: 0; }
+.profile-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-sub {
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mute);
+  padding: 0 10px 8px;
+}
+
+nav { display: flex; flex-direction: column; gap: 4px; }
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13.5px;
+  transition: all .15s ease;
+}
+nav a svg { width: 17px; height: 17px; color: var(--mute); flex-shrink: 0; transition: color .15s; }
+nav a:hover { background: var(--bg-subtle); color: var(--ink); }
+nav a:hover svg { color: var(--accent); }
+nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+nav a.active svg { color: var(--accent); }
+
+.sidebar-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font: 500 13px/1 "IBM Plex Sans Thai", sans-serif;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.btn-ghost:hover { background: var(--bg-subtle); color: var(--ink); border-color: var(--mute); }
+.btn-ghost svg { width: 15px; height: 15px; }
+
+/* Main Content */
+main {
+  margin-left: var(--sidebar-w);
+  padding: 28px 36px 72px;
+  max-width: 1180px;
+}
+
+/* Top Header */
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.eyebrow .pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--ok-dot);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+.topbar h1 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.topbar p {
+  margin: 6px 0 0;
+  color: var(--mute);
+  font-size: 14px;
+  max-width: 660px;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Bento KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-border);
+}
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+.kpi-icon {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-subtle);
+  color: var(--accent);
+}
+.kpi-icon svg { width: 17px; height: 17px; }
+.kpi-val {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.015em;
+  margin-bottom: 4px;
+}
+.kpi-desc { font-size: 12px; color: var(--mute); line-height: 1.45; }
+
+/* Sections */
+section { margin-top: 32px; scroll-margin-top: 24px; }
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sec-title-wrap { display: flex; align-items: center; gap: 10px; }
+.sec-num {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.sec-head h2 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.sec-sub { font-size: 13px; color: var(--mute); }
+
+/* Surface Card */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card-pad { padding: 20px 22px; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Filter Pills */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--mute);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: 600 12px/1.2 "IBM Plex Sans Thai", sans-serif;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.pill:hover { color: var(--ink); border-color: var(--mute); }
+.pill.active {
+  background: var(--ink);
+  color: var(--bg-elev);
+  border-color: var(--ink);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.b-ok::before { background: var(--ok-dot); }
+.b-ond { background: var(--ond-bg); color: var(--ond-ink); }
+.b-ond::before { background: var(--ond-dot); }
+.b-prog { background: var(--prog-bg); color: var(--prog-ink); }
+.b-prog::before { background: var(--prog-dot); }
+.b-plan { background: var(--plan-bg); color: var(--plan-ink); }
+.b-plan::before { background: var(--plan-dot); }
+
+/* Form Tag Chips */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.chip {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+/* Modern Table */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; }
+th, td {
+  text-align: left;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+th {
+  background: var(--bg-subtle);
+  color: var(--mute);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--line);
+}
+tbody tr { transition: background-color .12s ease; }
+tbody tr:hover { background: var(--bg-subtle); }
+tbody tr:last-child td { border-bottom: 0; }
+.cat-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.task-name { font-weight: 600; color: var(--ink); }
+.task-meta { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+
+.info-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.info-strip svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+/* Tool Showcase (2-column) */
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.tool-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.tool-header h3 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -.015em;
+}
+.tool-desc {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.check-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.check-list svg {
+  width: 17px; height: 17px;
+  color: var(--ok-dot);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.impact-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.impact-box strong { color: var(--accent); display: block; margin-bottom: 3px; font-size: 12.5px; }
+
+.video-frame {
+  border: 1px dashed var(--accent-border);
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 245px;
+  gap: 10px;
+}
+.video-frame .play-badge {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.video-frame .play-badge svg { width: 20px; height: 20px; }
+.video-frame b { font-size: 14px; color: var(--ink); }
+.video-frame span { font-size: 12.5px; color: var(--mute); max-width: 320px; }
+.video-frame code {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.video-frame video { width: 100%; border-radius: 8px; }
+
+/* Media Bento Grid */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.media-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.media-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-border);
+}
+.media-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.media-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.media-icon svg { width: 19px; height: 19px; }
+.media-card h3 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Thai", sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.media-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .tool-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  aside {
+    position: sticky;
+    width: auto;
+    height: auto;
+    bottom: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .profile-card, .nav-label, .sidebar-footer { display: none; }
+  nav { flex-direction: row; overflow-x: auto; gap: 4px; width: 100%; }
+  nav a { white-space: nowrap; padding: 7px 11px; font-size: 13px; }
+  main { margin-left: 0; padding: 18px 16px 48px; }
+  .media-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .topbar h1 { font-size: 23px; }
+}
+
+
+/* Interactive Media Slots */
+.media-slot {
+  border: 1px dashed var(--accent-border);
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.media-slot.has-media {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--bg-elev);
+  padding: 12px;
+}
+.media-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 10px;
+  gap: 6px;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+.media-empty .play-badge {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2px;
+}
+.media-empty .play-badge svg { width: 18px; height: 18px; }
+.media-empty b { font-size: 13px; color: var(--ink); }
+
+.media-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.media-item {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.media-item img,
+.media-item video,
+.media-item iframe {
+  width: 100%;
+  background: #000;
+  display: block;
+  height: 180px;
+  object-fit: cover;
+  border: 0;
+}
+.media-item video { object-fit: contain; }
+.media-item-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.media-item-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.media-del-btn {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.media-del-btn:hover {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.1);
+}
+.media-link-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 12.5px;
+}
+.media-link-box a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+.media-link-box a:hover { text-decoration: underline; }
+
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font: 600 12px/1.1 "IBM Plex Sans Thai", sans-serif;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.btn-sm:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.btn-sm.danger:hover {
+  border-color: #ef4444;
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+}
+.btn-sm svg { width: 13px; height: 13px; }
+.hidden-input { display: none; }
+
+.media-card-slot {
+  margin-top: 4px;
+}
+.media-card-slot .media-empty {
+  padding: 12px 8px;
+}
+.media-card-slot .media-item img,
+.media-card-slot .media-item video,
+.media-card-slot .media-item iframe {
+  height: 155px;
+}
+
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: 600 13px/1 "IBM Plex Sans Thai", sans-serif;
+  cursor: pointer;
+  transition: all .15s ease;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .65; cursor: wait; transform: none; }
+.btn-primary svg { width: 15px; height: 15px; }
+
+/* Read-only presentation mode for exported file sent to boss */
+[data-readonly="true"] .media-actions,
+[data-readonly="true"] .media-del-btn,
+[data-readonly="true"] #exportBtn,
+[data-readonly="true"] #exportBtnMobile,
+[data-readonly="true"] .media-slot:not(.has-media) {
+  display: none !important;
+}
+[data-readonly="true"] .tool-grid:has(.media-slot:not(.has-media)) {
+  grid-template-columns: 1fr;
+}
+
+
+/* Enhanced Color-Coded Frames & Visual Hierarchy */
+.topbar {
+  background: linear-gradient(135deg, var(--bg-elev) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--accent-border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* KPI color accents */
+.kpi { border-top: 3px solid var(--accent); }
+.kpi:nth-child(1) { border-top-color: var(--accent); }
+.kpi:nth-child(1) .kpi-icon { background: var(--accent-soft); color: var(--accent); }
+.kpi:nth-child(2) { border-top-color: var(--c-ops); }
+.kpi:nth-child(2) .kpi-icon { background: var(--c-ops-soft); color: var(--c-ops); }
+.kpi:nth-child(3) { border-top-color: var(--c-dev); }
+.kpi:nth-child(3) .kpi-icon { background: var(--c-dev-soft); color: var(--c-dev); }
+.kpi:nth-child(4) { border-top-color: var(--c-med); }
+.kpi:nth-child(4) .kpi-icon { background: var(--c-med-soft); color: var(--c-med); }
+
+/* Status Board frame */
+.card-status {
+  border-top: 3px solid var(--accent);
+}
+.card-status th {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom-color: var(--accent-border);
+}
+
+/* Section 01: Operation (Amber) */
+#operation .sec-num {
+  color: var(--c-ops);
+  background: var(--c-ops-soft);
+  border-color: var(--c-ops-border);
+}
+#operation .card {
+  border-top: 3px solid var(--c-ops);
+}
+#operation th {
+  background: var(--c-ops-soft);
+  color: var(--ond-ink);
+  border-bottom-color: var(--c-ops-border);
+}
+
+/* Section 02: Process & Tool Dev (Teal & Indigo) */
+#process .sec-num {
+  color: var(--c-dev);
+  background: var(--c-dev-soft);
+  border-color: var(--c-dev-border);
+}
+.card-workdrive {
+  border-left: 4px solid var(--c-dev);
+}
+.card-workdrive .impact-box {
+  background: var(--c-dev-soft);
+  border-color: var(--c-dev-border);
+}
+.card-workdrive .impact-box strong { color: var(--c-dev); }
+.card-workdrive .media-slot { border-color: var(--c-dev-border); }
+
+.card-workreport {
+  border-left: 4px solid var(--c-rep);
+}
+.card-workreport .impact-box {
+  background: var(--c-rep-soft);
+  border-color: var(--c-rep-border);
+}
+.card-workreport .impact-box strong { color: var(--c-rep); }
+
+/* Section 03: Technical Training Media (Violet & multi-tone cards) */
+#training .sec-num {
+  color: var(--c-med);
+  background: var(--c-med-soft);
+  border-color: var(--c-med-border);
+}
+.media-card {
+  border-top: 3px solid var(--c-med);
+}
+.media-card:nth-child(1) { border-top-color: var(--accent); }
+.media-card:nth-child(1) .media-icon { background: var(--accent-soft); color: var(--accent); }
+.media-card:nth-child(2) { border-top-color: var(--c-sky); }
+.media-card:nth-child(2) .media-icon { background: var(--c-sky-soft); color: var(--c-sky); }
+.media-card:nth-child(3) { border-top-color: var(--c-rose); }
+.media-card:nth-child(3) .media-icon { background: var(--c-rose-soft); color: var(--c-rose); }
+.media-card:nth-child(4) { border-top-color: var(--c-med); }
+.media-card:nth-child(4) .media-icon { background: var(--c-med-soft); color: var(--c-med); }
+
+
+/* Richer Tinted Card Backgrounds (Light Mode) */
+[data-theme="light"] aside {
+  background: linear-gradient(180deg, #f8faff 0%, #f1f5fd 100%);
+}
+[data-theme="light"] .profile-card {
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+[data-theme="light"] .topbar {
+  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 55%, #e0f2fe 100%);
+  border-color: #a5b4fc;
+}
+
+/* KPI Cards with soft tinted backgrounds */
+[data-theme="light"] .kpi:nth-child(1) {
+  background: linear-gradient(160deg, #ffffff 0%, #eef2ff 100%);
+  border-color: #c7d2fe;
+}
+[data-theme="light"] .kpi:nth-child(2) {
+  background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
+  border-color: #fde68a;
+}
+[data-theme="light"] .kpi:nth-child(3) {
+  background: linear-gradient(160deg, #ffffff 0%, #f0fdfa 100%);
+  border-color: #99f6e4;
+}
+[data-theme="light"] .kpi:nth-child(4) {
+  background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 100%);
+  border-color: #ddd6fe;
+}
+
+/* Status Board: richer header, category-tinted rows, and colored category chips */
+[data-theme="light"] .card-status {
+  border-color: #c7d2fe;
+}
+[data-theme="light"] .card-status th {
+  background: linear-gradient(90deg, #e0e7ff 0%, #ede9fe 100%);
+  color: #3730a3;
+  border-bottom: 1px solid #a5b4fc;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(1),
+[data-theme="light"] #statusTable tbody tr:nth-child(2),
+[data-theme="light"] #statusTable tbody tr:nth-child(3) {
+  background: #fffcf0;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(4),
+[data-theme="light"] #statusTable tbody tr:nth-child(5) {
+  background: #f2fdfa;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(6) {
+  background: #f7f5ff;
+}
+[data-theme="light"] #statusTable tbody tr:hover {
+  filter: brightness(0.975);
+}
+[data-theme="light"] .card-status .info-strip {
+  background: linear-gradient(90deg, #e8edff 0%, #eff6ff 100%);
+  border-top-color: #c7d2fe;
+  color: #1e293b;
+}
+
+/* Category tag pill inside Status Board */
+.cat-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(1) .cat-tag,
+[data-theme="light"] #statusTable tbody tr:nth-child(2) .cat-tag,
+[data-theme="light"] #statusTable tbody tr:nth-child(3) .cat-tag {
+  background: #fef3c7; color: #92400e; border: 1px solid #fde68a;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(4) .cat-tag,
+[data-theme="light"] #statusTable tbody tr:nth-child(5) .cat-tag {
+  background: #ccfbf1; color: #115e59; border: 1px solid #99f6e4;
+}
+[data-theme="light"] #statusTable tbody tr:nth-child(6) .cat-tag {
+  background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe;
+}
+
+/* Section 01: Operation & Project */
+[data-theme="light"] #operation .card {
+  background: #fffdf5;
+  border-color: #fcd34d;
+}
+[data-theme="light"] #operation th {
+  background: linear-gradient(90deg, #fef3c7 0%, #ffedd5 100%);
+  color: #92400e;
+  border-bottom: 1px solid #fcd34d;
+}
+[data-theme="light"] #operation tbody tr:nth-child(odd) {
+  background: #fffdf7;
+}
+[data-theme="light"] #operation tbody tr:nth-child(even) {
+  background: #fef9e7;
+}
+
+/* Section 02: Process & Tool Dev */
+[data-theme="light"] .card-workdrive {
+  background: linear-gradient(155deg, #f0fdfa 0%, #ffffff 55%, #ecfdf5 100%);
+  border-color: #99f6e4;
+  border-left: 5px solid var(--c-dev);
+}
+[data-theme="light"] .card-workdrive .chip {
+  background: #ccfbf1;
+  border-color: #99f6e4;
+  color: #115e59;
+}
+[data-theme="light"] .card-workdrive .impact-box {
+  background: #ccfbf1;
+  border-color: #5eead4;
+}
+[data-theme="light"] .card-workdrive .media-slot {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #5eead4;
+}
+
+[data-theme="light"] .card-workreport {
+  background: linear-gradient(155deg, #eef2ff 0%, #ffffff 55%, #f0f9ff 100%);
+  border-color: #c7d2fe;
+  border-left: 5px solid var(--c-rep);
+}
+[data-theme="light"] .card-workreport .chip {
+  background: #e0e7ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+[data-theme="light"] .card-workreport .impact-box {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+[data-theme="light"] .card-workreport .media-slot {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #a5b4fc;
+}
+
+/* Section 03: Technical Training Media (Pastel-tinted Bento Cards) */
+[data-theme="light"] .media-card:nth-child(1) {
+  background: linear-gradient(160deg, #ffffff 0%, #eef2ff 100%);
+  border-color: #c7d2fe;
+}
+[data-theme="light"] .media-card:nth-child(2) {
+  background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%);
+  border-color: #bae6fd;
+}
+[data-theme="light"] .media-card:nth-child(3) {
+  background: linear-gradient(160deg, #ffffff 0%, #ffe4e6 100%);
+  border-color: #fecdd3;
+}
+[data-theme="light"] .media-card:nth-child(4) {
+  background: linear-gradient(160deg, #ffffff 0%, #ede9fe 100%);
+  border-color: #ddd6fe;
+}
+[data-theme="light"] .media-card .media-slot {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* Rich Dark Mode Surfaces & Color-Coded Separation */
+[data-theme="dark"] aside {
+  background: linear-gradient(180deg, #0c111e 0%, #090d17 100%);
+  border-right-color: #1e293b;
+}
+[data-theme="dark"] .profile-card {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.18) 0%, rgba(14, 165, 233, 0.12) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+[data-theme="dark"] .topbar {
+  background: linear-gradient(135deg, #131b31 0%, #171d3a 55%, #112238 100%);
+  border-color: rgba(129, 140, 248, 0.35);
+  border-left: 5px solid #818cf8;
+}
+
+/* Dark KPI Cards with subtle colored radial/linear sheen */
+[data-theme="dark"] .kpi:nth-child(1) {
+  background: linear-gradient(160deg, #111829 0%, rgba(79, 70, 229, 0.14) 100%);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+[data-theme="dark"] .kpi:nth-child(2) {
+  background: linear-gradient(160deg, #111829 0%, rgba(245, 158, 11, 0.12) 100%);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+[data-theme="dark"] .kpi:nth-child(3) {
+  background: linear-gradient(160deg, #111829 0%, rgba(20, 184, 166, 0.12) 100%);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+[data-theme="dark"] .kpi:nth-child(4) {
+  background: linear-gradient(160deg, #111829 0%, rgba(139, 92, 246, 0.14) 100%);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+/* Dark Status Board */
+[data-theme="dark"] .card-status {
+  border-color: rgba(129, 140, 248, 0.32);
+}
+[data-theme="dark"] .card-status th {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.24) 0%, rgba(124, 58, 237, 0.2) 100%);
+  color: #c7d2fe;
+  border-bottom-color: rgba(129, 140, 248, 0.3);
+}
+[data-theme="dark"] #statusTable tbody tr:nth-child(1),
+[data-theme="dark"] #statusTable tbody tr:nth-child(2),
+[data-theme="dark"] #statusTable tbody tr:nth-child(3) {
+  background: rgba(245, 158, 11, 0.05);
+}
+[data-theme="dark"] #statusTable tbody tr:nth-child(4),
+[data-theme="dark"] #statusTable tbody tr:nth-child(5) {
+  background: rgba(20, 184, 166, 0.06);
+}
+[data-theme="dark"] #statusTable tbody tr:nth-child(6) {
+  background: rgba(139, 92, 246, 0.07);
+}
+[data-theme="dark"] #statusTable tbody tr:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+[data-theme="dark"] .card-status .info-strip {
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.14) 0%, rgba(14, 165, 233, 0.1) 100%);
+  border-top-color: rgba(129, 140, 248, 0.25);
+  color: #cbd5e1;
+}
+
+/* Dark Category Tags inside Status Board */
+[data-theme="dark"] #statusTable tbody tr:nth-child(1) .cat-tag,
+[data-theme="dark"] #statusTable tbody tr:nth-child(2) .cat-tag,
+[data-theme="dark"] #statusTable tbody tr:nth-child(3) .cat-tag {
+  background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.32);
+}
+[data-theme="dark"] #statusTable tbody tr:nth-child(4) .cat-tag,
+[data-theme="dark"] #statusTable tbody tr:nth-child(5) .cat-tag {
+  background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.32);
+}
+[data-theme="dark"] #statusTable tbody tr:nth-child(6) .cat-tag {
+  background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.34);
+}
+
+/* Dark Section 01: Operation */
+[data-theme="dark"] #operation .card {
+  border-color: rgba(245, 158, 11, 0.32);
+}
+[data-theme="dark"] #operation th {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-bottom-color: rgba(245, 158, 11, 0.3);
+}
+[data-theme="dark"] #operation tbody tr:nth-child(even) {
+  background: rgba(245, 158, 11, 0.04);
+}
+
+/* Dark Section 02: WorkDrive & WorkReport */
+[data-theme="dark"] .card-workdrive {
+  background: linear-gradient(155deg, rgba(13, 148, 136, 0.14) 0%, #0f1626 55%, rgba(16, 185, 129, 0.08) 100%);
+  border-color: rgba(45, 212, 191, 0.32);
+  border-left: 5px solid #2dd4bf;
+}
+[data-theme="dark"] .card-workdrive .chip {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.32);
+  color: #99f6e4;
+}
+[data-theme="dark"] .card-workdrive .media-slot {
+  background: rgba(7, 10, 18, 0.55);
+  border-color: rgba(45, 212, 191, 0.35);
+}
+
+[data-theme="dark"] .card-workreport {
+  background: linear-gradient(155deg, rgba(79, 70, 229, 0.16) 0%, #0f1626 55%, rgba(14, 165, 233, 0.08) 100%);
+  border-color: rgba(129, 140, 248, 0.34);
+  border-left: 5px solid #818cf8;
+}
+[data-theme="dark"] .card-workreport .chip {
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.34);
+  color: #c7d2fe;
+}
+[data-theme="dark"] .card-workreport .media-slot {
+  background: rgba(7, 10, 18, 0.55);
+  border-color: rgba(129, 140, 248, 0.36);
+}
+
+/* Dark Section 03: Technical Training Media */
+[data-theme="dark"] .media-card:nth-child(1) {
+  background: linear-gradient(160deg, #111829 0%, rgba(99, 102, 241, 0.14) 100%);
+  border-color: rgba(129, 140, 248, 0.3);
+}
+[data-theme="dark"] .media-card:nth-child(2) {
+  background: linear-gradient(160deg, #111829 0%, rgba(56, 189, 248, 0.13) 100%);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+[data-theme="dark"] .media-card:nth-child(3) {
+  background: linear-gradient(160deg, #111829 0%, rgba(251, 113, 133, 0.13) 100%);
+  border-color: rgba(251, 113, 133, 0.3);
+}
+[data-theme="dark"] .media-card:nth-child(4) {
+  background: linear-gradient(160deg, #111829 0%, rgba(167, 139, 250, 0.14) 100%);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+[data-theme="dark"] .media-card .media-slot {
+  background: rgba(7, 10, 18, 0.52);
+}
+
+
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+  animation: onlinePulse 2s infinite;
+}
+@keyframes onlinePulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.08); }
+}
+
+/* Print Styles */
+@media print {
+  aside, .topbar-actions, .filters { display: none !important; }
+  main { margin: 0; padding: 0; max-width: 100%; }
+  body { background: #fff; color: #000; }
+  .card, .kpi, .media-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <div>
+    <div class="profile-card">
+      <div class="profile-info">
+        <div class="profile-name"><span>Sarunchana Hinoon</span><span class="online-dot" title="Online"></span></div>
+        <div class="profile-sub">Fire &amp; Security • CSPM</div>
+      </div>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav id="sideNav">
+      <a href="#overview" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        ภาพรวม &amp; สถานะงาน
+      </a>
+      <a href="#operation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        1. Operation &amp; Project
+      </a>
+      <a href="#process">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        2. Process &amp; Tool Dev
+      </a>
+      <a href="#training">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        3. Training &amp; Media
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="btn-primary" id="exportBtn" type="button" onclick="exportStandaloneHtml()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>บันทึกไฟล์ส่งหัวหน้า</span>
+    </button>
+    <button class="btn-ghost" id="themeBtn" type="button">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeText">โหมดสว่าง (Light)</span>
+    </button>
+  </div>
+</aside>
+
+<main>
+  <!-- Top Header -->
+  <header class="topbar" id="overview">
+    <div>
+      <h1>Task Overview</h1>
+      
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-primary" id="exportBtnMobile" type="button" onclick="exportStandaloneHtml()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>บันทึกไฟล์ส่งหัวหน้า</span>
+      </button>
+      <button class="btn-ghost" id="themeBtnMobile" type="button" title="สลับธีม">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        สลับธีม
+      </button>
+    </div>
+  </header>
+
+  <!-- KPI Bento Row -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label"></span>
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      </div>
+      <div class="kpi-val">On-Demand</div>
+      <div class="kpi-desc">ออกหน้างานทันทีเมื่อมีแผน</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">Operation &amp; Project</span>
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      </div>
+      <div class="kpi-val">Active / Planned</div>
+      
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">Internal Platforms</span>
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      </div>
+      <div class="kpi-val">Core Apps</div>
+      <div class="kpi-desc">CSPM WorkDrive &amp; WorkReport (ผู้ดูแลและมอนิเตอร์ระบบต่อเนื่อง)</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-top">
+        <span class="kpi-label">Technical Media</span>
+        <div class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      </div>
+      <div class="kpi-val">4 รูปแบบสื่อ</div>
+      <div class="kpi-desc">Slides, Infographic, Animation และ Simulator AI</div>
+    </div>
+  </div>
+
+  <!-- Status Board -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>Task Overview Board</h2>
+        <div class="sec-sub">ภาพรวมสถานะภาระงานทั้งหมด แบ่งตามลักษณะการปฏิบัติงานจริง</div>
+      </div>
+      <div class="filters" id="filterBar">
+        <button class="pill active" data-filter="all">ทั้งหมด (6)</button>
+        <button class="pill" data-filter="active">กำลังดำเนินการ / Active</button>
+        <button class="pill" data-filter="planned">แผนระยะถัดไป</button>
+      </div>
+    </div>
+
+    <div class="card card-status">
+      <div class="scroll">
+        <table id="statusTable">
+          <thead>
+            <tr>
+              <th style="width:23%">หมวดงาน</th>
+              <th style="width:37%">รายการงาน / โครงการ</th>
+              <th style="width:21%">ลักษณะการทำงาน</th>
+              <th style="width:19%">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-group="active">
+              <td><span class="cat-tag">Operation &amp; Project</span></td>
+              <td><div class="task-name">มีส่วนร่วมในงาน Testing &amp; Commissioning</div></td>
+              <td>On-Demand (ตามแผนหน้างาน)</td>
+              <td><span class="badge b-ond">Active Support</span></td>
+            </tr>
+            <tr data-group="active">
+              <td><span class="cat-tag">Operation &amp; Project</span></td>
+              <td><div class="task-name">มีส่วนร่วมในงาน PM และ Integrated System Test</div></td>
+              <td>On-Demand (ตามรอบบำรุงรักษา)</td>
+              <td><span class="badge b-ond">Active Support</span></td>
+            </tr>
+            <tr data-group="planned">
+              <td><span class="cat-tag">Operation &amp; Project</span></td>
+              <td><div class="task-name">มีส่วนร่วมด้านเอกสาร CxL Document Commissioning</div></td>
+              <td>Project-based (ระยะถัดไป)</td>
+              <td><span class="badge b-plan">Planned / Upcoming</span></td>
+            </tr>
+            <tr data-group="active">
+              <td><span class="cat-tag">Process &amp; Tool Dev</span></td>
+              <td><div class="task-name">CSPM WorkDrive</div><div class="task-meta">เว็บแอปจัดเก็บและจัดระเบียบภาพถ่ายหน้างานบนคลาวด์</div></td>
+              <td>Continuous Improvement</td>
+              <td><span class="badge b-ok">Active &amp; Updating</span></td>
+            </tr>
+            <tr data-group="active">
+              <td><span class="cat-tag">Process &amp; Tool Dev</span></td>
+              <td><div class="task-name">CSPM WorkReport</div><div class="task-meta">เว็บแอปสร้างรายงานสรุปผลมาตรฐาน (FM-FS-17, FM-FS-18, F-SP-07-02)</div></td>
+              <td>Continuous Improvement</td>
+              <td><span class="badge b-ok">Active &amp; Updating</span></td>
+            </tr>
+            <tr data-group="active">
+              <td><span class="cat-tag">Training &amp; Visualization</span></td>
+              <td><div class="task-name">Presentation Slides, Infographic, Animation, Simulator AI</div></td>
+              <td>Parallel (ช่วงไม่มีหน้างาน)</td>
+              <td><span class="badge b-prog">In Progress</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1 -->
+  <section id="operation">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>Operation &amp; Project Execution</h2>
+          <div class="sec-sub">งานปฏิบัติการและสนับสนุนโครงการตามกำหนดการ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:30%">หัวข้องาน</th>
+              <th>ขอบเขตการปฏิบัติงาน</th>
+              <th style="width:18%">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="task-name">Testing &amp; Commissioning Support</div></td>
+              <td>ร่วมสนับสนุนทีมวิศวกรในการทดสอบระบบและตรวจรับงานหน้างานตามกำหนดการของโครงการ</td>
+              <td><span class="badge b-ond">On-Demand</span></td>
+            </tr>
+            <tr>
+              <td><div class="task-name">PM &amp; Integrated System Test</div></td>
+              <td>มีส่วนร่วมในการทดสอบระบบร่วม (Integrated System Test) ตามรอบที่ได้รับมอบหมาย</td>
+              <td><span class="badge b-ond">On-Demand</span></td>
+            </tr>
+            <tr>
+              <td><div class="task-name">มีส่วนร่วมด้านเอกสาร CxL Document Commissioning</div></td>
+              <td>มีส่วนร่วมด้านเอกสารทดสอบและตรวจรับระบบ CxL ตามแผนโครงการระยะถัดไป</td>
+              <td><span class="badge b-plan">Planned</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section id="process">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>Process Improvement &amp; Tool Development</h2>
+          <div class="sec-sub">งานพัฒนากระบวนการและเครื่องมือสนับสนุนภายในองค์กร</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- App 1: CSPM WorkDrive -->
+      <div class="card card-pad card-workdrive">
+        <div class="tool-grid">
+          <div>
+            <div class="tool-header">
+              <h3>CSPM WorkDrive</h3>
+              <span class="badge b-ok">Active &amp; Updating</span>
+            </div>
+            <p class="tool-desc">เว็บแอปพลิเคชันจัดเก็บภาพถ่ายหน้างานและอัลบั้มโครงการบนคลาวด์ โดยรับผิดชอบหลักในการดูแลและมอนิเตอร์ระบบอย่างต่อเนื่องให้ทีม Facility Services, Customer และ Safety</p>
+            <div class="chip-row">
+              <span class="chip">Cloud Photo Archive</span>
+              <span class="chip">Mobile PWA</span>
+              <span class="chip">Auto Compress</span>
+              <span class="chip">ZIP / Google Drive</span>
+              <span class="chip">System Monitoring</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>จัดโครงสร้างอัลบั้มตามหน่วยงาน: <b>CSPM Facility Services</b>, <b>Customer</b> และ <b>Safety</b></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>ถ่ายรูปหรืออัปโหลดแบบคิวพร้อมบีบอัดภาพอัตโนมัติ และติดตั้งบนหน้าจอมือถือได้เหมือนแอป (PWA)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>คอยมอนิเตอร์สถานะการอัปโหลด/ฐานข้อมูล ตรวจสอบสิทธิ์และโครงสร้างอัลบั้ม พร้อมรองรับการดาวน์โหลด ZIP, บันทึกลง Google Drive และแชร์ข้อมูลตรงไปยัง <b>WorkReport</b></span>
+              </li>
+            </ul>
+            <div class="impact-box">
+              <strong>ผลลัพธ์ต่อทีม (Business Impact)</strong>
+              ช่วยจัดระเบียบภาพหน้างานให้ค้นหาง่าย ลดภาระพื้นที่เก็บข้อมูลในโทรศัพท์ทีมช่าง และรวมไฟล์ภาพโครงการไว้ในที่เดียวแทนการส่งกระจัดกระจายผ่านแชต
+            </div>
+          </div>
+
+<div class="media-slot" data-slot-id="workdrive">
+          <div class="media-preview" id="preview-workdrive" style="display:none"></div>
+          <div class="media-empty" id="empty-workdrive">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>คลิปสาธิต / รูปหน้าจอ CSPM WorkDrive</b>
+            <span>อัปโหลดไฟล์รูปภาพ, วิดีโอ .mp4 หรือวางลิงก์ Google Drive / YouTube</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('workdrive', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('workdrive')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-workdrive" style="display:none" onclick="clearMedia('workdrive')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- App 2: CSPM WorkReport -->
+      <div class="card card-pad card-workreport">
+        <div class="tool-grid">
+          <div>
+            <div class="tool-header">
+              <h3>CSPM WorkReport</h3>
+              <span class="badge b-ok">Active &amp; Updating</span>
+            </div>
+            <p class="tool-desc">เว็บแอปพลิเคชันสำหรับสร้างรายงานสรุปผลการปฏิบัติงาน (Summary Report) ที่ดึงภาพถ่ายจาก <b>CSPM WorkDrive</b> มาจัดลงแบบฟอร์มมาตรฐานของบริษัท โดยคอยมอนิเตอร์ความถูกต้องของเทมเพลตและการส่งออกต่อเนื่อง</p>
+            <div class="chip-row">
+              <span class="chip">FM-FS-17 (QM)</span>
+              <span class="chip">FM-FS-18 (QM)</span>
+              <span class="chip">F-SP-07-02 (Safety / ISO)</span>
+              <span class="chip">Print / PDF &amp; Excel</span>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>เชื่อมต่อฐานข้อมูลเดียวกับ WorkDrive เลือกภาพหลายรูปจากอัลบั้มโครงการได้ทันที พร้อมระบบครอปภาพและจัดลำดับก่อน-หลัง</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>รองรับแบบฟอร์มสำเร็จรูปทั้งระบบบริหารคุณภาพ (<b>FM-FS-17</b>, <b>FM-FS-18</b>) และระบบความปลอดภัยอาชีวอนามัยของแผนก Safety (<b>F-SP-07-02</b> พร้อมรหัส ISO)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>มอนิเตอร์ความเชื่อมโยงรูปภาพ ฟอนต์มาตรฐานองค์กร (BrowalliaUPC) การแบ่งหน้าอัตโนมัติพร้อมหัวตารางซ้ำทุกหน้า และการจัดวางช่องลายเซ็นหน้าสุดท้ายให้พร้อมพิมพ์ PDF / Export Excel</span>
+              </li>
+            </ul>
+            <div class="impact-box">
+              <strong>ผลลัพธ์ต่อทีม (Business Impact)</strong>
+              เพิ่มความรวดเร็วให้ทีม Admin และ Safety ในการจัดทำรายงานส่งลูกค้า ลดขั้นตอนการก๊อปปี้และจัดวางรูปภาพด้วยมือ และคุมมาตรฐานรูปแบบเอกสารให้ตรงกันทุกโครงการ
+            </div>
+          </div>
+
+<div class="media-slot" data-slot-id="workreport">
+          <div class="media-preview" id="preview-workreport" style="display:none"></div>
+          <div class="media-empty" id="empty-workreport">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>ตัวอย่างรายงาน / คลิปสาธิต WorkReport</b>
+            <span>อัปโหลดภาพรายงาน FM-FS-17/18, วิดีโอ .mp4 หรือวางลิงก์</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('workreport', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('workreport')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-workreport" style="display:none" onclick="clearMedia('workreport')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section id="training">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>Technical Training Media &amp; Visualization</h2>
+          <div class="sec-sub">งานพัฒนาสื่อทางเทคนิคและการถ่ายทอดความรู้สำหรับทีมและลูกค้า</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-card">
+        <div class="media-top">
+          <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <span class="badge b-prog">In Progress</span>
+        </div>
+        <h3>Technical Presentation Slides</h3>
+        <p>จัดทำสไลด์นำเสนอและคู่มือทางเทคนิคสำหรับอธิบายระบบและขั้นตอนการทำงานให้ทีมงานและลูกค้าเข้าใจง่าย</p>
+        <div class="media-slot media-card-slot" data-slot-id="media-slides">
+          <div class="media-preview" id="preview-media-slides" style="display:none"></div>
+          <div class="media-empty" id="empty-media-slides">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>แนบตัวอย่างสไลด์</b>
+            <span>รูปหน้าปกสไลด์ หรือลิงก์ไฟล์นำเสนอ</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('media-slides', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('media-slides')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-media-slides" style="display:none" onclick="clearMedia('media-slides')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-top">
+          <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <span class="badge b-prog">In Progress</span>
+        </div>
+        <h3>Technical Infographic</h3>
+        <p>ออกแบบสื่ออินโฟกราฟิกสรุปขั้นตอนสำคัญ โครงสร้างระบบ และข้อมูลทางเทคนิคที่ซับซ้อนให้อยู่ในรูปแบบภาพที่สแกนเข้าใจได้ทันที</p>
+        <div class="media-slot media-card-slot" data-slot-id="media-infographic">
+          <div class="media-preview" id="preview-media-infographic" style="display:none"></div>
+          <div class="media-empty" id="empty-media-infographic">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>แนบภาพอินโฟกราฟิก</b>
+            <span>อัปโหลดรูปภาพ หรือวางลิงก์ Drive</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('media-infographic', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('media-infographic')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-media-infographic" style="display:none" onclick="clearMedia('media-infographic')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-top">
+          <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <span class="badge b-prog">In Progress</span>
+        </div>
+        <h3>System Animation</h3>
+        <p>ผลิตสื่อแอนิเมชันจำลองหลักการทำงานของระบบดับเพลิงและตรวจจับ เพื่อใช้ประกอบการอบรมลูกค้าและทีมเทคนิค</p>
+        <div class="media-slot media-card-slot" data-slot-id="media-animation">
+          <div class="media-preview" id="preview-media-animation" style="display:none"></div>
+          <div class="media-empty" id="empty-media-animation">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>แนบคลิป Animation</b>
+            <span>อัปโหลดไฟล์ .mp4 หรือวางลิงก์ YouTube/Drive</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('media-animation', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('media-animation')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-media-animation" style="display:none" onclick="clearMedia('media-animation')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="media-top">
+          <div class="media-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+          </div>
+          <span class="badge b-prog">In Progress</span>
+        </div>
+        <h3>Simulator AI</h3>
+        <p>พัฒนาระบบจำลองการทำงาน (Interactive Simulator) สำหรับฝึกอบรมและสาธิตสถานการณ์จำลองของระบบอย่างเป็นรูปธรรม</p>
+        <div class="media-slot media-card-slot" data-slot-id="media-simulator">
+          <div class="media-preview" id="preview-media-simulator" style="display:none"></div>
+          <div class="media-empty" id="empty-media-simulator">
+            <div class="play-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <b>แนบคลิป / ลิงก์ Simulator AI</b>
+            <span>เพิ่มรูป/คลิป หรือวางลิงก์เว็บทดลอง</span>
+          </div>
+          <div class="media-actions">
+            <label class="btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              เพิ่มรูป/คลิป
+              <input class="hidden-input" type="file" accept="image/*,video/*" multiple onchange="handleFileUpload('media-simulator', this)">
+            </label>
+            <button class="btn-sm" type="button" onclick="handleAddLink('media-simulator')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              วางลิงก์ (Drive / YT)
+            </button>
+            <button class="btn-sm danger" type="button" id="clear-media-simulator" style="display:none" onclick="clearMedia('media-simulator')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              ลบทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Theme toggle (Light / Dark)
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const themeBtnMobile = document.getElementById('themeBtnMobile');
+const themeText = document.getElementById('themeText');
+
+function toggleTheme() {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  if (themeText) themeText.textContent = next === 'dark' ? 'โหมดสว่าง (Light)' : 'โหมดมืด (Dark)';
+}
+if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+if (themeBtnMobile) themeBtnMobile.addEventListener('click', toggleTheme);
+
+// Status Board filter pills
+const pills = document.querySelectorAll('#filterBar .pill');
+const rows = document.querySelectorAll('#statusTable tbody tr');
+pills.forEach(p => {
+  p.addEventListener('click', () => {
+    pills.forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    const f = p.dataset.filter;
+    rows.forEach(r => {
+      r.style.display = (f === 'all' || r.dataset.group === f) ? '' : 'none';
+    });
+  });
+});
+
+// Active sidebar link on click
+const navLinks = document.querySelectorAll('#sideNav a');
+navLinks.forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+// Interactive Media Slots (Multi-item: Upload multiple Images/Videos or Add Links)
+const STORAGE_KEY = 'cspm_workload_media_v2';
+// Keep in-memory store for large video Object URLs during current session
+const sessionMedia = {};
+
+function getSavedMedia() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (e) { return {}; }
+}
+
+function saveMediaMap(map) {
+  // Only persist items that are not temporary blob: URLs
+  const persistable = {};
+  Object.keys(map).forEach(k => {
+    const arr = (map[k] || []).filter(item => !(item.src && item.src.startsWith('blob:'))).map(({ type, src, name }) => ({ type, src, name }));
+    if (arr.length) persistable[k] = arr;
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable));
+  } catch (e) {
+    alert('พื้นที่บันทึกชั่วคราวของเบราว์เซอร์เต็มแล้ว ระบบจะแสดงสื่อให้ดูในรอบนี้ แต่แนะนำให้ใช้ "วางลิงก์ (Drive / YT)" สำหรับไฟล์ขนาดใหญ่ครับ');
+  }
+}
+
+function getYouTubeEmbed(url) {
+  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+  return m ? 'https://www.youtube.com/embed/' + m[1] : null;
+}
+
+function getDrivePreview(url) {
+  const m = url.match(/drive\.google\.com\/file\/d\/([^\/]+)/);
+  return m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : null;
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function renderSlot(slotId) {
+  const slot = document.querySelector(`[data-slot-id="${slotId}"]`);
+  const preview = document.getElementById('preview-' + slotId);
+  const empty = document.getElementById('empty-' + slotId);
+  const clearBtn = document.getElementById('clear-' + slotId);
+  if (!slot || !preview || !empty || !clearBtn) return;
+
+  const items = sessionMedia[slotId] || [];
+  if (!items.length) {
+    preview.innerHTML = '';
+    preview.style.display = 'none';
+    empty.style.display = 'flex';
+    clearBtn.style.display = 'none';
+    slot.classList.remove('has-media');
+    return;
+  }
+
+  preview.innerHTML = items.map((item, idx) => {
+    let mediaEl = '';
+    if (item.type === 'image') {
+      mediaEl = `<a href="${item.src}" target="_blank" title="คลิกเพื่อดูภาพเต็ม"><img src="${item.src}" alt="${escapeHtml(item.name || 'รูปประกอบ')}"></a>`;
+    } else if (item.type === 'video') {
+      mediaEl = `<video controls playsinline src="${item.src}"></video>`;
+    } else if (item.type === 'link') {
+      const yt = getYouTubeEmbed(item.src);
+      const gd = getDrivePreview(item.src);
+      if (yt) {
+        mediaEl = `<iframe src="${yt}" allowfullscreen></iframe>`;
+      } else if (gd) {
+        mediaEl = `<iframe src="${gd}" allow="autoplay"></iframe>`;
+      } else if (/\.(mp4|webm|mov)(\?|$)/i.test(item.src)) {
+        mediaEl = `<video controls playsinline src="${item.src}"></video>`;
+      } else if (/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(item.src)) {
+        mediaEl = `<a href="${item.src}" target="_blank"><img src="${item.src}" alt="${escapeHtml(item.name || 'รูปประกอบ')}"></a>`;
+      } else {
+        mediaEl = `<div class="media-link-box" style="margin:10px"><a href="${escapeHtml(item.src)}" target="_blank" rel="noopener">เปิดดูสื่อที่แนบไว้ ↗</a></div>`;
+      }
+    }
+    const label = escapeHtml(item.name || (item.type === 'link' ? 'ลิงก์สื่อ' : 'ไฟล์สื่อ'));
+    return `<div class="media-item">
+      ${mediaEl}
+      <div class="media-item-bar">
+        <span class="media-item-name" title="${label}">${label}</span>
+        <button class="media-del-btn" type="button" title="ลบรายการนี้" onclick="removeMediaItem('${slotId}', ${idx})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  preview.style.display = 'grid';
+  empty.style.display = 'none';
+  clearBtn.style.display = 'inline-flex';
+  slot.classList.add('has-media');
+}
+
+function addMediaItem(slotId, item) {
+  if (!sessionMedia[slotId]) sessionMedia[slotId] = [];
+  sessionMedia[slotId].push(item);
+  renderSlot(slotId);
+  saveMediaMap(sessionMedia);
+}
+
+function handleFileUpload(slotId, input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+  let hasLargeVideo = false;
+
+  files.forEach(file => {
+    const isVideo = file.type.startsWith('video/');
+    const isImage = file.type.startsWith('image/');
+    if (!isVideo && !isImage) return;
+
+    if (isVideo && file.size > 3 * 1024 * 1024) {
+      hasLargeVideo = true;
+      const objUrl = URL.createObjectURL(file);
+      addMediaItem(slotId, { type: 'video', src: objUrl, name: file.name, fileRef: file });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      addMediaItem(slotId, { type: isVideo ? 'video' : 'image', src: e.target.result, name: file.name });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  if (hasLargeVideo) {
+    alert('เพิ่มวิดีโอเรียบร้อยแล้วครับ สามารถกดปุ่ม "บันทึกไฟล์ส่งหัวหน้า" เพื่อฝังวิดีโอลงไฟล์ HTML ใหม่ได้เลย (หากไฟล์ใหญ่มากแนะนำใช้ลิงก์ Drive / YT เพื่อให้เปิดเร็วขึ้นครับ)');
+  }
+  input.value = '';
+}
+
+function handleAddLink(slotId) {
+  const url = prompt('วางลิงก์รูปภาพ, วิดีโอ .mp4, YouTube หรือ Google Drive ที่ต้องการเพิ่ม:');
+  if (!url || !url.trim()) return;
+  const cleanUrl = url.trim();
+  const title = prompt('ตั้งชื่อสั้นๆ ให้สื่อนี้ (เว้นว่างได้):', '') || '';
+  addMediaItem(slotId, { type: 'link', src: cleanUrl, name: title.trim() || cleanUrl });
+}
+
+function removeMediaItem(slotId, index) {
+  if (!sessionMedia[slotId]) return;
+  sessionMedia[slotId].splice(index, 1);
+  renderSlot(slotId);
+  saveMediaMap(sessionMedia);
+}
+
+function clearMedia(slotId) {
+  sessionMedia[slotId] = [];
+  renderSlot(slotId);
+  saveMediaMap(sessionMedia);
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function exportStandaloneHtml() {
+  const btns = [document.getElementById('exportBtn'), document.getElementById('exportBtnMobile')].filter(Boolean);
+  btns.forEach(b => {
+    b.disabled = true;
+    const sp = b.querySelector('span');
+    if (sp) sp.textContent = 'กำลังสร้างไฟล์...';
+  });
+
+  try {
+    // 1. Prepare clean media payload (convert any in-session blob video files to Data URLs)
+    const exportMap = {};
+    for (const slotId of Object.keys(sessionMedia)) {
+      const list = sessionMedia[slotId] || [];
+      if (!list.length) continue;
+      exportMap[slotId] = [];
+      for (const item of list) {
+        let finalSrc = item.src;
+        if (finalSrc && finalSrc.startsWith('blob:') && item.fileRef) {
+          finalSrc = await fileToDataUrl(item.fileRef);
+        }
+        exportMap[slotId].push({
+          type: item.type,
+          src: finalSrc,
+          name: item.name || ''
+        });
+      }
+    }
+
+    // 2. Clone document and set clean read-only mode for the boss
+    const clone = document.documentElement.cloneNode(true);
+    clone.setAttribute('data-readonly', 'true');
+
+    // Reset rendered media previews in clone so base64 isn't duplicated twice in the file
+    clone.querySelectorAll('.media-slot').forEach(slot => {
+      slot.classList.remove('has-media');
+      const prev = slot.querySelector('.media-preview');
+      const emp = slot.querySelector('.media-empty');
+      const clr = slot.querySelector('[id^="clear-"]');
+      if (prev) { prev.innerHTML = ''; prev.style.display = 'none'; }
+      if (emp) { emp.style.display = 'flex'; }
+      if (clr) { clr.style.display = 'none'; }
+    });
+
+    // Reset filter pills and rows to show all
+    clone.querySelectorAll('#filterBar .pill').forEach((p, idx) => {
+      p.classList.toggle('active', idx === 0);
+    });
+    clone.querySelectorAll('#statusTable tbody tr').forEach(r => {
+      r.style.display = '';
+    });
+
+    // Re-enable export buttons in clone (hidden via CSS in readonly mode anyway)
+    clone.querySelectorAll('#exportBtn, #exportBtnMobile').forEach(b => b.removeAttribute('disabled'));
+
+    // Remove any previous embedded data tag and inject the fresh JSON
+    const oldDataTag = clone.querySelector('#embedded-media-data');
+    if (oldDataTag) oldDataTag.remove();
+
+    const dataScript = document.createElement('script');
+    dataScript.id = 'embedded-media-data';
+    dataScript.type = 'application/json';
+    dataScript.textContent = JSON.stringify(exportMap).replace(/<\/script>/gi, '<\\/script>');
+
+    const bodyClone = clone.querySelector('body');
+    const mainScript = bodyClone.querySelector('script:not([type="application/json"])');
+    if (mainScript) {
+      bodyClone.insertBefore(dataScript, mainScript);
+    } else {
+      bodyClone.appendChild(dataScript);
+    }
+
+    const finalHtml = '<!doctype html>\n' + clone.outerHTML;
+    const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Task-Overview-Sarunchana.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (err) {
+    console.error(err);
+    alert('เกิดข้อผิดพลาดในการสร้างไฟล์ HTML กรุณาลองใหม่อีกครั้งครับ');
+  } finally {
+    btns.forEach(b => {
+      b.disabled = false;
+      const sp = b.querySelector('span');
+      if (sp) sp.textContent = 'บันทึกไฟล์ส่งหัวหน้า';
+    });
+  }
+}
+
+// Restore embedded media (when opened by boss) or localStorage media (when editing)
+(function initMediaSlots() {
+  const isReadOnly = document.documentElement.getAttribute('data-readonly') === 'true';
+  const embeddedTag = document.getElementById('embedded-media-data');
+  let initialData = {};
+
+  if (embeddedTag && embeddedTag.textContent.trim()) {
+    try { initialData = JSON.parse(embeddedTag.textContent); } catch (e) {}
+  } else if (!isReadOnly) {
+    initialData = getSavedMedia();
+  }
+
+  Object.keys(initialData).forEach(slotId => {
+    sessionMedia[slotId] = Array.isArray(initialData[slotId]) ? initialData[slotId] : [initialData[slotId]];
+    renderSlot(slotId);
+  });
+})();
+
+</script>
+</body>
+</html>
